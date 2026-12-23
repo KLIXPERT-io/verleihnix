@@ -36,6 +36,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+          check-latest: true # the runner's own copy can be older than the last release's
           package-manager-cache: false # a release takes nothing from an earlier run
 
       - name: Read the version and its release notes
