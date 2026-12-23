@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verleihnix.dev/schema/manifest.schema.json",
+  "title": "verleihnix template package manifest",
+  "description": "template.json in a template source directory, manifest.json at the root of a .lm archive.",
+  "type": "object",
+  "required": [
+    "lm",
+    "name",
+    "version",
+    "displayName",
+    "engine",
+    "renderer",
+    "entry",
+    "schema",
+    "guide",
+    "assetsRoot",
+    "page",
+    "layouts",
+    "locales",
+    "fonts",
+    "presets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "lm": {
+      "const": 1,
+      "description": "Package format version. The engine refuses anything else."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$",
+      "description": "<customer>/<template>, lowercase."
+    },
+    "version": { "$ref": "#/$defs/semver" },
+    "displayName": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "description": "What the template looks like and contains, in a sentence or two." },
+    "customer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Who the template is for, as written in running text. `vx list` shows it; without it, the part of the name before the slash."
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "description": "When to pick this template: the kind of document, its length, its readers. One sentence; a person or an agent chooses by it in `vx list`."
+    },
+    "engine": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Semver range of verleihnix this package needs."
+    },
+    "renderer": {
+      "type": "object",
+      "required": ["name", "major"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "major": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "entry": { "$ref": "#/$defs/relPath" },
+    "schema": { "$ref": "#/$defs/relPath" },
+    "guide": { "$ref": "#/$defs/relPath" },
+    "assetsRoot": { "$ref": "#/$defs/relPath" },
+    "tokens": { "$ref": "#/$defs/relPath" },
+    "brand": {
+      "description": "The brand the template is drawn in. In template.json a reference: <name>@<range> (\"acme@^1\"), a .brand file or a brand source directory, relative to the template. In a packed manifest.json what `vx lm pack` resolved and embedded under `root`; templates read it as ctx.brand.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["ref", "name", "version", "root"],
+          "additionalProperties": false,
+          "properties": {
+            "ref": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+            "version": { "$ref": "#/$defs/semver" },
+            "digest": { "$ref": "#/$defs/sha256" },
+            "root": { "$ref": "#/$defs/relPath" }
+          }
+        }
+      ]
+    },
+    "page": { "$ref": "#/$defs/page" },
+    "layouts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/layout" }
+    },
+    "locales": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/locale" }
+    },
+    "fonts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/font" }
+    },
+    "presets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/preset" }
+    },
+    "editorial": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/editorialRule" }
+    },
+    "files": {
+      "type": "object",
+      "description": "Added by `vx lm pack`; one SHA-256 per archive entry. Never hand-written.",
+      "propertyNames": { "$ref": "#/$defs/relPath" },
+      "additionalProperties": { "$ref": "#/$defs/sha256" }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256-[A-Za-z0-9+/]{43}=$"
+    },
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[A-Za-z0-9._][A-Za-z0-9._@+-]*(/[A-Za-z0-9._][A-Za-z0-9._@+-]*)*$",
+      "not": { "pattern": "(^|/)\\.\\.?(/|$)" },
+      "description": "A relative POSIX path inside the package: no leading slash, no drive letter, no backslash, no . or .. segment."
+    },
+    "role": {
+      "enum": ["cover", "contents", "body", "closing", "other"]
+    },
+    "points": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "page": {
+      "type": "object",
+      "required": ["size", "margin"],
+      "additionalProperties": false,
+      "properties": {
+        "size": {
+          "oneOf": [
+            { "enum": ["A4", "Letter"] },
+            {
+              "type": "object",
+              "required": ["w", "h"],
+              "additionalProperties": false,
+              "properties": {
+                "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 10000 },
+                "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 10000 }
+              }
+            }
+          ]
+        },
+        "margin": { "$ref": "#/$defs/points" },
+        "bodyTop": { "$ref": "#/$defs/points" },
+        "bodyBottom": { "$ref": "#/$defs/points" }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": ["id", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "role": { "$ref": "#/$defs/role" },
+        "flow": {
+          "type": "boolean",
+          "description": "true: the entry may span several physical pages without LM-E004."
+        },
+        "displayName": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "useWhen": { "type": "string" },
+        "body": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "top": { "$ref": "#/$defs/points" },
+            "bottom": { "$ref": "#/$defs/points" }
+          }
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "split": { "type": "boolean" },
+            "move": { "type": "boolean" },
+            "dense": { "type": "boolean" },
+            "condense": { "type": "boolean" }
+          }
+        },
+        "toc": { "type": "boolean" },
+        "blocks": { "type": "boolean" }
+      }
+    },
+    "locale": {
+      "type": "object",
+      "required": ["code", "labels"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-z]{2}(-[A-Za-z0-9]{2,8})?$" },
+        "labels": { "$ref": "#/$defs/relPath" },
+        "displayName": { "type": "string" },
+        "default": { "type": "boolean" }
+      }
+    },
+    "font": {
+      "type": "object",
+      "required": ["family", "weight", "file"],
+      "additionalProperties": false,
+      "properties": {
+        "family": { "type": "string", "minLength": 1 },
+        "weight": { "type": "integer", "minimum": 100, "maximum": 900 },
+        "style": { "enum": ["normal", "italic"] },
+        "file": { "$ref": "#/$defs/relPath" }
+      }
+    },
+    "preset": {
+      "type": "object",
+      "required": ["id", "file"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "file": { "$ref": "#/$defs/relPath" },
+        "displayName": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "editorialRule": {
+      "type": "object",
+      "required": ["id", "rule", "question", "type", "appliesTo"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "rule": { "type": "string", "minLength": 1 },
+        "question": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["boolean", "score"] },
+        "criteria": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "threshold": { "type": "number", "minimum": 0, "maximum": 1 },
+        "appliesTo": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/role" }
+        }
+      },
+      "if": { "properties": { "type": { "const": "score" } }, "required": ["type"] },
+      "then": {
+        "required": ["criteria", "threshold"],
+        "properties": { "criteria": true, "threshold": true }
+      }
+    }
+  }
+}

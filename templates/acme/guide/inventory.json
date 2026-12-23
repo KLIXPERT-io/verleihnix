@@ -1,0 +1,40 @@
+{
+  "source": "drawn for this repository; there is no design file behind it",
+  "assets": [
+    {
+      "id": "mark",
+      "name": "Placeholder mark",
+      "kind": "logo",
+      "usedIn": "lockup(): cover, running header, closing",
+      "file": "template/lib.mjs"
+    },
+    {
+      "id": "portrait",
+      "name": "Placeholder portrait",
+      "kind": "photo",
+      "usedIn": "closing",
+      "file": "assets/people/robin-example.png"
+    },
+    {
+      "id": "inter-400",
+      "name": "Inter Regular",
+      "kind": "font",
+      "usedIn": "body text",
+      "file": "fonts/Inter-400.ttf"
+    },
+    {
+      "id": "inter-700",
+      "name": "Inter Bold",
+      "kind": "font",
+      "usedIn": "titles and labels in tables",
+      "file": "fonts/Inter-700.ttf"
+    },
+    {
+      "id": "courier",
+      "name": "Courier",
+      "kind": "font",
+      "usedIn": "mono labels",
+      "omitted": "built into the renderer, so there is no file to ship"
+    }
+  ]
+}

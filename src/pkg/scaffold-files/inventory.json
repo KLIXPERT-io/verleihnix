@@ -1,0 +1,19 @@
+{
+  "source": "vx lm template new — the engine's scaffold, which has no design file behind it",
+  "assets": [
+    {
+      "id": "mark",
+      "name": "Placeholder mark",
+      "kind": "logo",
+      "usedIn": "lockup(): cover, running header, closing",
+      "file": "template/lib.mjs"
+    },
+    {
+      "id": "type",
+      "name": "Helvetica and Courier",
+      "kind": "font",
+      "usedIn": "tokens.json font",
+      "omitted": "built into the renderer, so there is no file to ship"
+    }
+  ]
+}

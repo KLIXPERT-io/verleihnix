@@ -1,0 +1,226 @@
+{
+  "template": "acme/guide@^1.0",
+  "locale": "en",
+  "slug": "field-guide",
+  "meta": {
+    "title": "Start a kitchen garden",
+    "shortTitle": "Kitchen garden",
+    "docTag": "Field guide",
+    "kind": "Field guide",
+    "version": "v1.0",
+    "author": "Acme",
+    "keywords": "garden, vegetables, beginners"
+  },
+  "pages": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "kicker": "Field guide",
+      "title": "Start a kitchen garden",
+      "subtitle": "For anyone with a sunny corner and no experience. Read it on a Friday, dig on the Saturday.",
+      "facts": [
+        {
+          "value": "One",
+          "label": "raised bed"
+        },
+        {
+          "value": "Three",
+          "label": "easy crops"
+        },
+        {
+          "value": "A weekend",
+          "label": "to set it up"
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "layout": "intro",
+      "title": "Small beds get finished",
+      "lede": "Most first gardens fail because they are too big. This guide plans one bed that you can weed before breakfast.",
+      "toc": {
+        "title": "Introduction",
+        "note": "Why one bed is enough"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A large plot looks generous in spring and accuses you by midsummer. A small one stays in reach: you see every plant from the path, and a missed week is easy to put right."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pick the place before you pick the plants.",
+            "Grow what your household already eats.",
+            "Leave room for a mistake or two."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Work through the sections in order. Each one ends with something you can do the same day."
+        }
+      ]
+    },
+    {
+      "id": "contents",
+      "layout": "contents",
+      "lede": "Three sections and a close. The last section is the page to pin up in the shed."
+    },
+    {
+      "id": "section-01",
+      "layout": "section",
+      "title": "Find the light first",
+      "lede": "Vegetables forgive poor soil sooner than they forgive shade. Watch the light for a day before you move any earth.",
+      "toc": {
+        "title": "Find the light first",
+        "note": "Choose the spot by watching it"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Look at the corner in the morning, at noon and in the late afternoon. Walls, fences and the neighbour's tree all move their shadow, and a spot that is bright at breakfast can be dark for the rest of the day."
+        },
+        {
+          "type": "callout",
+          "label": "Watch out",
+          "text": "Shade in early spring tells you little. Trees without leaves let light through that they will take back in May."
+        },
+        {
+          "type": "h",
+          "text": "What else the spot needs"
+        },
+        {
+          "type": "check",
+          "items": [
+            "A tap close enough that you will use it.",
+            "Ground that drains after rain.",
+            "A path on at least one long side."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-02",
+      "layout": "section",
+      "title": "Plant three easy crops",
+      "lede": "Three crops that ripen at different times keep the bed busy. None of them needs a greenhouse.",
+      "toc": {
+        "title": "Plant three easy crops",
+        "note": "What goes in, and when"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start with plants that show progress quickly. A row of radishes answers within weeks, and that answer is what keeps a beginner going back to look at the beans."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Crop",
+            "Sow",
+            "Pick"
+          ],
+          "widths": [
+            1,
+            1.2,
+            1.4
+          ],
+          "rows": [
+            [
+              "Radish",
+              "Early spring",
+              "Late spring"
+            ],
+            [
+              "Lettuce",
+              "Spring, in small batches",
+              "All summer, leaf by leaf"
+            ],
+            [
+              "Runner bean",
+              "After the last frost",
+              "Late summer"
+            ]
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "Low",
+              "label": "effort for radishes",
+              "accent": true
+            },
+            {
+              "value": "Some",
+              "label": "effort for lettuce"
+            },
+            {
+              "value": "More",
+              "label": "effort for beans, which climb"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Write the date on a label when you sow. Next year that label is worth more than any calendar."
+        }
+      ]
+    },
+    {
+      "id": "section-03",
+      "layout": "section",
+      "title": "Keep it alive",
+      "lede": "A garden needs little time but it needs it often. Tie the work to something you already do every day.",
+      "toc": {
+        "title": "Keep it alive",
+        "note": "The list for the shed door"
+      },
+      "blocks": [
+        {
+          "type": "check",
+          "items": [
+            "Water the soil, not the leaves.",
+            "Pull weeds while they are small.",
+            "Pick what is ripe, even if you are not hungry.",
+            "Look under the leaves for snails.",
+            "Sow the next short row of lettuce."
+          ],
+          "dense": true
+        },
+        {
+          "type": "p",
+          "text": "If you miss a week, start again with the water. The weeds can wait a day longer than the beans can."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "layout": "closing",
+      "kicker": "Next step",
+      "headline": "One bed, one season, one good salad.",
+      "lede": "You have a place, three crops and a list. The rest is going outside.",
+      "toc": {
+        "title": "What next",
+        "note": "Who to ask"
+      },
+      "recap": [
+        "A spot chosen by watching the light.",
+        "Three crops that ripen in turn.",
+        "A short list for the shed door."
+      ],
+      "person": {
+        "name": "Robin Example",
+        "role": "Runs the workshops at Acme",
+        "note": "Write and tell me what went wrong. Those are the useful letters.",
+        "email": "robin@acme.example",
+        "photo": "assets/people/robin-example.png"
+      },
+      "cta": {
+        "label": "Come to the spring planting morning",
+        "href": "acme.example/garden"
+      },
+      "ps": "P.S. Snails read this guide too."
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "template": "acme/guide@^1.0",
+  "locale": "en",
+  "slug": "framework-guide",
+  "meta": {
+    "title": "Run a repair café",
+    "shortTitle": "Repair café",
+    "docTag": "Handbook",
+    "kind": "Handbook",
+    "version": "v1.0",
+    "author": "Acme",
+    "keywords": "repair, community, volunteers"
+  },
+  "pages": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "kicker": "Handbook",
+      "title": "Run a repair café",
+      "subtitle": "For the person who has the key to a village hall and a friend who can solder. Everything between the idea and the second evening.",
+      "facts": [
+        {
+          "value": "One",
+          "label": "room"
+        },
+        {
+          "value": "Four",
+          "label": "helpers"
+        },
+        {
+          "value": "Monthly",
+          "label": "is often enough"
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "layout": "intro",
+      "title": "People come for the toaster",
+      "lede": "They stay for the company. Plan the evening for both and the second one fills itself.",
+      "toc": {
+        "title": "Introduction",
+        "note": "What the evening is for"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A repair café is a room where people who can mend things sit next to people who own broken ones. Nobody drops off a lamp and leaves. The owner holds the torch, learns what was wrong, and goes home with a lamp and a story."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Visitors bring the thing and stay with it.",
+            "Helpers explain while they work.",
+            "Nobody promises that it will work again."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The sections follow the order in which the questions turn up. Read them once in full, then keep the checklist."
+        }
+      ]
+    },
+    {
+      "id": "contents",
+      "layout": "contents",
+      "title": "The handbook",
+      "lede": "Six sections, from the room to the second evening."
+    },
+    {
+      "id": "section-01",
+      "layout": "section",
+      "title": "Find a room with sockets",
+      "lede": "The room decides what you can repair. Light and power matter more than size.",
+      "toc": {
+        "title": "Find a room with sockets",
+        "note": "Power, light and a kettle"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Visit the room in the evening, at the hour you plan to open. Switch on every lamp, count the sockets that work, and ask where the fuse box is. A beautiful hall with a single socket behind the piano will cost you the whole evening in extension leads, and somebody will trip over one of them."
+        },
+        {
+          "type": "check",
+          "items": [
+            "Find working sockets along at least two walls.",
+            "Sit at the tables and see whether they wobble.",
+            "Measure the door against a bicycle.",
+            "Ask whether you may use the kettle."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ask who else uses the room. A choir next door is pleasant company; a judo class overhead is not."
+        }
+      ]
+    },
+    {
+      "id": "section-02",
+      "layout": "section",
+      "title": "Ask for helpers by name",
+      "lede": "A general call for volunteers reaches nobody in particular. Ask one person for one skill.",
+      "toc": {
+        "title": "Ask for helpers by name",
+        "note": "Who mends what"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Everyone knows someone who mends things. Ask for that person's name, ring them, and tell them which evening and which table."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Table",
+            "Helper",
+            "Brings",
+            "Often sees"
+          ],
+          "widths": [
+            1,
+            1.2,
+            1.2,
+            1.4
+          ],
+          "rows": [
+            [
+              "Electrics",
+              "Someone who tests first",
+              "Meter, fuses",
+              "Lamps and kettles"
+            ],
+            [
+              "Textiles",
+              "Someone patient",
+              "Machine, thread",
+              "Zips and hems"
+            ],
+            [
+              "Bicycles",
+              "Someone who likes grease",
+              "Stand, pump",
+              "Brakes and tubes"
+            ],
+            [
+              "Wood",
+              "Someone with clamps",
+              "Glue, clamps",
+              "Chair legs"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "One rule",
+          "text": "A helper may always say no to a repair. Say so aloud at the start of the evening, so nobody has to defend it later."
+        },
+        {
+          "type": "p",
+          "text": "Feed the helpers first. It is the only pay they get."
+        }
+      ]
+    },
+    {
+      "id": "section-03",
+      "layout": "section",
+      "title": "Welcome before you repair",
+      "lede": "The table by the door sets the tone. Put your friendliest person there, not your best mechanic.",
+      "toc": {
+        "title": "Welcome before you repair",
+        "note": "The table by the door"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Whoever arrives gets a name, a number and a chair. The number tells the helpers who is next. The chair tells the visitor that waiting is part of the plan and not a failure of it."
+        },
+        {
+          "type": "h",
+          "text": "What the welcome table asks"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Question",
+            "Why it helps"
+          ],
+          "rows": [
+            [
+              "What did you bring?",
+              "The helper reaches for the right box."
+            ],
+            [
+              "What did it use to do?",
+              "A strange noise says more than a model number."
+            ],
+            [
+              "Have you already opened it?",
+              "Missing screws are no longer a mystery."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Write the answers on a slip that travels with the object."
+        }
+      ]
+    },
+    {
+      "id": "section-04",
+      "layout": "section",
+      "title": "Mend safely",
+      "lede": "Most repairs are harmless. The few that are not deserve a fixed routine.",
+      "toc": {
+        "title": "Mend safely",
+        "note": "The routine for anything with a plug"
+      },
+      "blocks": [
+        {
+          "type": "check",
+          "items": [
+            "Unplug it, and put the plug where you can see it.",
+            "Look for burn marks before you open the case.",
+            "Take a photo before you remove a part.",
+            "Test the mended thing with the owner present.",
+            "Label anything unsafe, and explain why."
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "Leave it shut",
+          "text": "Microwave ovens and old television sets can hold a charge long after they are unplugged. Send them to a specialist."
+        },
+        {
+          "type": "p",
+          "text": "The routine is short so that people keep to it when the room is loud."
+        }
+      ]
+    },
+    {
+      "id": "section-05",
+      "layout": "section",
+      "title": "Count what matters",
+      "lede": "You will be asked whether it was a success. Decide beforehand what you mean by that.",
+      "toc": {
+        "title": "Count what matters",
+        "note": "Three things to write down"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Working toasters are the obvious measure and the least interesting. Write down what came in, what left in better shape, and who asked when the next evening is."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "In",
+              "label": "what people brought"
+            },
+            {
+              "value": "Out",
+              "label": "what left mended"
+            },
+            {
+              "value": "Again",
+              "label": "who asked for the next date",
+              "accent": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Read the slips together at the end, while the chairs are being stacked. That is when helpers say what they would change."
+        }
+      ]
+    },
+    {
+      "id": "section-06",
+      "layout": "section",
+      "title": "Fix the next date first",
+      "lede": "The second evening is harder than the first, because the novelty is gone. Announce it before anyone leaves.",
+      "toc": {
+        "title": "Fix the next date first",
+        "note": "The page to print"
+      },
+      "blocks": [
+        {
+          "type": "check",
+          "items": [
+            "Book the room again before you hand back the key.",
+            "Tell every visitor the date in person.",
+            "Thank each helper by name.",
+            "Restock fuses, thread and tea.",
+            "Send one photo to the local paper."
+          ],
+          "dense": true
+        },
+        {
+          "type": "p",
+          "text": "Then go home. The room was tidy enough."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "layout": "closing",
+      "kicker": "Next step",
+      "headline": "Somebody's lamp is waiting.",
+      "lede": "You have a room to look for, people to ring and a routine to follow. Start with the phone call.",
+      "toc": {
+        "title": "What next",
+        "note": "Who to ask"
+      },
+      "recap": [
+        "A test for the room.",
+        "A table plan for the helpers.",
+        "A routine for anything with a plug.",
+        "A checklist for the second evening."
+      ],
+      "person": {
+        "name": "Robin Example",
+        "role": "Runs the workshops at Acme",
+        "note": "Write and tell me what went wrong. Those are the useful letters.",
+        "email": "robin@acme.example",
+        "photo": "assets/people/robin-example.png"
+      },
+      "cta": {
+        "label": "Borrow our toolbox for your first evening",
+        "href": "acme.example/repair"
+      }
+    }
+  ]
+}

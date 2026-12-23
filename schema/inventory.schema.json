@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verleihnix.dev/schema/inventory.schema.json",
+  "title": "inventory.json",
+  "description": "The asset inventory of a template source directory, beside template.json: where the design lives, and every image, icon, vector and logo in it — fonts too, if you like — each ticked off against the file it became or recorded as left behind with the reason. `vx lm template check` holds the template to it; `vx lm pack` leaves it out of the .lm.",
+  "type": "object",
+  "required": ["source", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path or URL of this schema, for editor completion."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Where the design lives: `figma:<fileKey>`, the path of the renderer being ported, a brand book's file name."
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/asset" },
+      "description": "One entry per piece of art in the design, whether it shipped or not."
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": ["id", "name", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The design's node id (`12:345`) or another stable key, such as the asset's path in the source. Unique within the file."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What it is, in a few words."
+        },
+        "kind": {
+          "enum": ["raster", "vector", "logo", "icon", "photo", "font", "other"],
+          "description": "raster and photo ship as bitmaps; vector, logo and icon are drawn, ideally as path data."
+        },
+        "usedIn": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the design uses it: a frame, a layout, a block."
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The file it became, relative to the template directory: `assets/backdrops/plate.jpg`, or `template/lib.mjs` for a mark redrawn as path data."
+        },
+        "omitted": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Why it was deliberately left behind, in a sentence a reviewer can check."
+        }
+      },
+      "oneOf": [
+        { "required": ["file"] },
+        { "required": ["omitted"] }
+      ]
+    }
+  }
+}

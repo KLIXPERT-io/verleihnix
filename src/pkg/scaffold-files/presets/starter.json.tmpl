@@ -1,0 +1,124 @@
+{
+  "template": "{{name}}@^1.0",
+  "locale": "en",
+  "slug": "{{slug}}-starter",
+  "meta": {
+    "title": "{{displayName}} — starter",
+    "shortTitle": "{{templateTitle}}",
+    "docTag": "Starter",
+    "framework": "Starter",
+    "kind": "Field guide",
+    "version": "v1.0",
+    "author": "{{customerTitle}}",
+    "keywords": "lead magnet, guide, starter"
+  },
+  "pages": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "kicker": "Field guide",
+      "title": "The starter guide this template renders",
+      "subtitle": "Duplicate this preset, replace the copy with the text your author supplied, and keep the page count where the argument ends.",
+      "facts": [
+        { "value": "6", "label": "pages" },
+        { "value": "4", "label": "layouts" },
+        { "value": "6", "label": "blocks" }
+      ]
+    },
+    {
+      "id": "contents",
+      "layout": "contents",
+      "title": "What's inside",
+      "lede": "Three sections and a close. Each section makes one argument and stops."
+    },
+    {
+      "id": "section-01",
+      "layout": "section",
+      "title": "One idea per page",
+      "lede": "A page is a fixed budget. A section that does not fit is cut rather than allowed to spill onto a second page.",
+      "toc": { "title": "One idea per page", "note": "Why the budget is the editor" },
+      "blocks": [
+        { "type": "h", "text": "The budget" },
+        { "type": "p", "text": "The body box of this page holds a finite number of lines. When copy exceeds it the entry spans two physical pages, the build reports it, and the exit code is one. Nothing silently reflows." },
+        {
+          "type": "list",
+          "items": [
+            "Cut the weakest paragraph before adding a page.",
+            "Move a figure to the neighbouring page if both still read.",
+            "Set dense on a checklist before shortening its items.",
+            "Split the page only when it was two arguments all along."
+          ]
+        },
+        { "type": "p", "text": "The constraint does the editing. A guide written against a page budget reads tighter than one written against a word count." }
+      ]
+    },
+    {
+      "id": "section-02",
+      "layout": "section",
+      "title": "Figures carry content",
+      "lede": "A figure earns its place when deleting it would lose an argument. Decoration is the failure mode this rule exists to catch.",
+      "toc": { "title": "Figures carry content", "note": "What a number has to prove" },
+      "blocks": [
+        { "type": "p", "text": "The stats block sets two to four figures in a ruled row. Use it when the magnitudes are the argument, not when the page looks empty." },
+        {
+          "type": "stats",
+          "items": [
+            { "value": "3", "label": "sections in this preset", "accent": true },
+            { "value": "6", "label": "blocks in the vocabulary" },
+            { "value": "1", "label": "accent hit per figure" }
+          ]
+        },
+        { "type": "p", "text": "Every number on a page needs an entry in the data file's sources list. The check command warns when one appears without a source, and fails on it under strict." },
+        { "type": "callout", "label": "Rule", "text": "At most one accent hit per figure. Two accents and the reader no longer knows which number matters." }
+      ]
+    },
+    {
+      "id": "section-03",
+      "layout": "section",
+      "title": "The page the reader keeps",
+      "lede": "Every guide needs one page a reader prints. The check block is that page: actions in order, each starting with a verb.",
+      "toc": { "title": "The page the reader keeps", "note": "The checklist that earns the download" },
+      "blocks": [
+        {
+          "type": "check",
+          "items": [
+            "Replace the copy in this preset with the supplied text.",
+            "Point tokens.json at your palette and type scale.",
+            "Draw your own mark in template/lib.mjs.",
+            "Register your fonts and update tokens.json.",
+            "Run the check, then the build, then look at the contact sheet."
+          ]
+        },
+        { "type": "callout", "label": "Next", "text": "Run vx lm template check on this directory. It lints the manifest, the schema, the labels and the presets, and tells you the next command." }
+      ]
+    },
+    {
+      "id": "closing",
+      "layout": "closing",
+      "kicker": "Close",
+      "headline": "You now have a template that packs and builds",
+      "lede": "This preset is the shape an author duplicates. Keep it honest: it is the only documentation anyone actually reads.",
+      "toc": { "title": "Close", "note": "What to do next" },
+      "recap": [
+        "Four layouts: cover, contents, section, closing.",
+        "Six blocks: p, h, list, check, callout, stats.",
+        "One locale and one preset that renders every block.",
+        "A guide the authoring agent reads before it writes a page."
+      ],
+      "person": {
+        "name": "{{customerTitle}}",
+        "role": "Template owner",
+        "note": "Replace this person with whoever answers the reply this document earns.",
+        "email": "hello@example.com"
+      },
+      "cta": { "label": "Replace this call to action with the one ask this guide earns.", "href": "example.com" },
+      "ps": "Keep one preset current. A stale preset teaches the wrong shape."
+    }
+  ],
+  "sources": [
+    { "claim": "3 sections in this preset", "source": "presets/starter.json", "checked": "2026-01-01", "kind": "product", "pages": ["section-02"] },
+    { "claim": "6 blocks in the vocabulary", "source": "schema/content.schema.json", "checked": "2026-01-01", "kind": "product", "pages": ["section-02"] },
+    { "claim": "1 accent hit per figure", "source": "SKILL.md", "checked": "2026-01-01", "kind": "product", "pages": ["section-02"] }
+  ],
+  "notes": "Starter preset. Every block of the vocabulary appears at least once so that pack renders all of them."
+}

@@ -1,0 +1,13 @@
+{
+  "template": "acme/guide@^1.0",
+  "locale": "en",
+  "slug": "lm-w003",
+  "pages": [
+    {
+      "id": "section-01",
+      "layout": "section",
+      "title": "What the framework asks of a mid-sized firm",
+      "lede": "The framework lists 17 controls, and the register reaches 94% coverage in the first year."
+    }
+  ]
+}

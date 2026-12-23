@@ -1,0 +1,39 @@
+{
+  "template": "acme/guide@^1.0",
+  "locale": "fr",
+  "slug": "lm-e202",
+  "pages": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "kicker": "Field guide",
+      "title": "A minimal fixture",
+      "subtitle": "One page, kept small enough that the rule under test is the only finding.",
+      "facts": [
+        {
+          "value": "one",
+          "label": "first fact"
+        },
+        {
+          "value": "two",
+          "label": "second fact"
+        },
+        {
+          "value": "three",
+          "label": "third fact"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "contents": "Contents",
+    "contentsTitle": "What's inside",
+    "pages": "pages",
+    "section": "Section",
+    "recap": "What you now have",
+    "email": "Email",
+    "web": "Web",
+    "next": "Next step",
+    "intro": "Introduction"
+  }
+}

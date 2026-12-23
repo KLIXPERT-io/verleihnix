@@ -1,0 +1,173 @@
+{
+  "lm": 1,
+  "name": "acme/guide",
+  "version": "1.0.0",
+  "displayName": "Acme guide",
+  "description": "The example template: a cover, an introduction, a contents page, sections and a close, rendered from one JSON data file per magnet.",
+  "customer": "Acme",
+  "purpose": "A worked example to read, build and copy; short how-to guides of seven to ten pages",
+  "engine": ">=0.1.0",
+  "renderer": {
+    "name": "@react-pdf/renderer",
+    "major": 4
+  },
+  "entry": "template/index.mjs",
+  "schema": "schema/content.schema.json",
+  "guide": "SKILL.md",
+  "assetsRoot": "assets",
+  "page": {
+    "size": "A4",
+    "margin": 56,
+    "bodyTop": 90,
+    "bodyBottom": 76
+  },
+  "layouts": [
+    {
+      "id": "cover",
+      "role": "cover",
+      "flow": false,
+      "displayName": "Cover",
+      "description": "Full-bleed opening page: lockup, one promise, three facts.",
+      "useWhen": "Always, exactly once, as the first page.",
+      "capabilities": {
+        "split": false,
+        "move": false
+      },
+      "toc": false,
+      "blocks": false,
+      "body": {
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    {
+      "id": "intro",
+      "role": "other",
+      "flow": false,
+      "displayName": "Introduction",
+      "description": "Why the guide exists and how to use it: title, lede, blocks.",
+      "useWhen": "Once, after the cover, when the reader needs a reason before the first section.",
+      "capabilities": {
+        "split": false,
+        "move": false
+      },
+      "toc": true,
+      "blocks": true
+    },
+    {
+      "id": "contents",
+      "role": "contents",
+      "flow": false,
+      "displayName": "Contents",
+      "description": "The contents listing, derived from every page that carries a toc entry.",
+      "useWhen": "Once, after the cover, as soon as the document has more than four sections.",
+      "capabilities": {
+        "split": false,
+        "move": false
+      },
+      "toc": false,
+      "blocks": false
+    },
+    {
+      "id": "section",
+      "role": "body",
+      "flow": false,
+      "displayName": "Section",
+      "description": "One idea, one page: kicker, title, lede, then blocks.",
+      "useWhen": "Any numbered part of the guide.",
+      "capabilities": {
+        "split": true,
+        "move": true
+      },
+      "toc": true,
+      "blocks": true
+    },
+    {
+      "id": "closing",
+      "role": "closing",
+      "flow": false,
+      "displayName": "Closing",
+      "description": "The last page: what the reader now has, who to talk to, one ask.",
+      "useWhen": "Always, exactly once, as the last page.",
+      "capabilities": {
+        "split": false,
+        "move": false
+      },
+      "toc": true,
+      "blocks": false
+    }
+  ],
+  "locales": [
+    {
+      "code": "en",
+      "labels": "labels/en.json",
+      "default": true
+    },
+    {
+      "code": "de",
+      "labels": "labels/de.json",
+      "default": false
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 400,
+      "file": "fonts/Inter-400.ttf"
+    },
+    {
+      "family": "Inter",
+      "weight": 700,
+      "file": "fonts/Inter-700.ttf"
+    }
+  ],
+  "presets": [
+    {
+      "id": "field-guide",
+      "file": "presets/field-guide.json",
+      "displayName": "Field guide",
+      "description": "Seven pages: one task, three sections, one checklist."
+    },
+    {
+      "id": "framework-guide",
+      "file": "presets/framework-guide.json",
+      "displayName": "Framework guide",
+      "description": "Ten pages: a whole undertaking in six sections."
+    }
+  ],
+  "editorial": [
+    {
+      "id": "one-idea",
+      "rule": "One idea per page.",
+      "question": "Does this page make exactly one argument?",
+      "type": "boolean",
+      "appliesTo": [
+        "body"
+      ]
+    },
+    {
+      "id": "figure-carries",
+      "rule": "Figures carry content, never decoration.",
+      "question": "Would deleting the figure lose an argument?",
+      "type": "score",
+      "criteria": [
+        "decorative",
+        "supportive",
+        "load-bearing"
+      ],
+      "threshold": 0.6,
+      "appliesTo": [
+        "body"
+      ]
+    },
+    {
+      "id": "one-ask",
+      "rule": "The closing page makes exactly one ask.",
+      "question": "Does the closing page ask the reader for a single thing?",
+      "type": "boolean",
+      "appliesTo": [
+        "closing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "lm": 1,
+  "name": "{{name}}",
+  "version": "1.0.0",
+  "displayName": "{{displayName}}",
+  "description": "{{customerTitle}} lead magnets: a cover, a contents page, numbered sections and a close, rendered from one JSON data file per magnet.",
+  "customer": "{{customerTitle}}",
+  "purpose": "TODO: when to pick this template — the kind of document, its length, its readers",
+  "engine": ">=0.1.0",
+  "renderer": { "name": "@react-pdf/renderer", "major": 4 },
+  "entry": "template/index.mjs",
+  "schema": "schema/content.schema.json",
+  "guide": "SKILL.md",
+  "assetsRoot": "assets",{{brandLine}}
+  "page": {
+    "size": "{{pageSize}}",
+    "margin": {{margin}},
+    "bodyTop": {{bodyTop}},
+    "bodyBottom": {{bodyBottom}}
+  },
+  "layouts": [
+    {
+      "id": "cover",
+      "role": "cover",
+      "flow": false,
+      "displayName": "Cover",
+      "description": "Full-bleed opening page: lockup, one promise, three facts.",
+      "useWhen": "Always, exactly once, as the first page.",
+      "capabilities": { "split": false, "move": false },
+      "toc": false,
+      "blocks": false
+    },
+    {
+      "id": "contents",
+      "role": "contents",
+      "flow": false,
+      "displayName": "Contents",
+      "description": "The contents listing, derived from every page that carries a toc entry.",
+      "useWhen": "Once, after the cover, as soon as the document has more than four sections.",
+      "capabilities": { "split": false, "move": false },
+      "toc": false,
+      "blocks": false
+    },
+    {
+      "id": "section",
+      "role": "body",
+      "flow": false,
+      "displayName": "Section",
+      "description": "One idea, one page: kicker, title, lede, then blocks.",
+      "useWhen": "Any numbered part of the guide.",
+      "capabilities": { "split": true, "move": true },
+      "toc": true,
+      "blocks": true
+    },
+    {
+      "id": "closing",
+      "role": "closing",
+      "flow": false,
+      "displayName": "Closing",
+      "description": "The last page: what the reader now has, who to talk to, one ask.",
+      "useWhen": "Always, exactly once, as the last page.",
+      "capabilities": { "split": false, "move": false },
+      "toc": true,
+      "blocks": false
+    }
+  ],
+  "locales": [{ "code": "en", "labels": "labels/en.json", "default": true }],
+  "fonts": [],
+  "presets": [
+    {
+      "id": "starter",
+      "file": "presets/starter.json",
+      "displayName": "Starter",
+      "description": "Six pages that exercise every layout and every block."
+    }
+  ],
+  "editorial": [
+    {
+      "id": "one-idea",
+      "rule": "One idea per page.",
+      "question": "Does this page make exactly one argument?",
+      "type": "boolean",
+      "appliesTo": ["body"]
+    },
+    {
+      "id": "figure-carries",
+      "rule": "Figures carry content, never decoration.",
+      "question": "Would deleting the figure lose an argument?",
+      "type": "score",
+      "criteria": ["decorative", "supportive", "load-bearing"],
+      "threshold": 0.6,
+      "appliesTo": ["body"]
+    },
+    {
+      "id": "one-ask",
+      "rule": "The closing page makes exactly one ask.",
+      "question": "Does the closing page ask the reader for a single thing?",
+      "type": "boolean",
+      "appliesTo": ["closing"]
+    }
+  ]
+}

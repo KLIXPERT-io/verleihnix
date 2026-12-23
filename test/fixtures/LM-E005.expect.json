@@ -1,0 +1,9 @@
+{
+  "code": "LM-E005",
+  "path": "/labels/registerTitle",
+  "setup": {
+    "labelKeys": [
+      "registerTitle"
+    ]
+  }
+}

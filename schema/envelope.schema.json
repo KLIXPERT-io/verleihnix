@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verleihnix.dev/schema/envelope.schema.json",
+  "title": "Lead magnet data file",
+  "description": "The envelope every content/<slug>.json shares. Page entries are validated a second time against the template's own content schema, which is why they stay open here.",
+  "type": "object",
+  "required": ["template", "locale", "slug", "pages"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path or URL of a schema, for editor completion."
+    },
+    "template": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*(?:@\\S+)?$",
+      "description": "\"<customer>/<template>@<semver range>\". The workspace resolves it to a packed .lm.",
+      "examples": ["acme/guide@^1.0"]
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(?:-[A-Za-z0-9]+)*$",
+      "description": "One of the locales the template carries."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Matches the file name without the extension; also the PDF name."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path to the author-supplied copy, relative to the workspace root. Its presence turns on the fidelity rules."
+    },
+    "meta": {
+      "type": "object",
+      "description": "Document metadata. Templates read what they need; the rest becomes PDF metadata.",
+      "properties": {
+        "title": { "type": "string" },
+        "shortTitle": { "type": "string" },
+        "docTag": { "type": "string" },
+        "framework": { "type": "string" },
+        "kind": { "type": "string" },
+        "version": { "type": "string" },
+        "author": { "type": "string" },
+        "keywords": { "type": "string" }
+      },
+      "additionalProperties": { "type": ["string", "number", "boolean"] }
+    },
+    "labels": {
+      "type": "object",
+      "description": "Per-file overrides of the template's locale labels, merged over them."
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The document, in order. One entry renders one physical page unless its layout flows.",
+      "items": {
+        "type": "object",
+        "required": ["id", "layout"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "description": "Unique within the file; used by sources[].pages and by the build report."
+          },
+          "layout": {
+            "type": "string",
+            "minLength": 1,
+            "description": "One of the template's layout ids."
+          },
+          "flow": {
+            "type": "boolean",
+            "description": "Allow this entry to span several physical pages, where its layout permits it."
+          },
+          "toc": {
+            "type": "object",
+            "description": "Opts the entry into the contents listing.",
+            "properties": {
+              "title": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Provenance for the figures and claims on the pages.",
+      "items": {
+        "type": "object",
+        "required": ["claim", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": { "type": "string", "minLength": 1, "description": "The figure or statement as it is printed on the page." },
+          "source": { "type": "string", "minLength": 1, "description": "Who published it: the regulation and article, the report, the dataset." },
+          "checked": {
+            "type": "string",
+            "format": "date",
+            "description": "ISO date the claim was last verified."
+          },
+          "kind": { "enum": ["statutory", "product", "market"] },
+          "pages": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Ids of the page entries this source covers."
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free prose for the next author; never rendered."
+    }
+  }
+}

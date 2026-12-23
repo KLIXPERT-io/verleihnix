@@ -1,0 +1,76 @@
+# {{name}}
+
+Template source for `{{displayName}}`, a verleihnix lead-magnet package. It packs
+to `{{customer}}-{{slug}}-<version>.lm` and renders one PDF per data file.
+
+```
+template.json           the manifest: geometry, layouts, locales, presets, editorial rules
+inventory.json          the design's art, each piece a file here or a recorded reason it is not
+                        (read by `template check`; never packed)
+tokens.json             colour and type — the single source of truth for the look
+template/index.mjs      the engine entry: exports `layouts`, `blocks`, `document`
+template/lib.mjs        geometry, theme, atoms, the two page shells
+template/layouts.mjs    cover, contents, section, closing
+template/blocks.mjs     p, h, list, check, callout, stats
+schema/content.schema.json  what a data file may contain, and the vx metadata the agent reads
+labels/en.json          every string the renderer prints that is not in the data file
+presets/starter.json    the six-page starting point `vx lm new` duplicates
+SKILL.md                the hand-written authoring guide
+assets/                 brand raster, resolved through ctx.asset() — empty by design
+                        (a magnet's own imagery lives in its workspace's assets/)
+```
+
+## Make it yours
+
+1. **The inventory.** Before you pull anything out of the design, list it in
+   `inventory.json`: `source` says where the design lives, and every image, icon,
+   vector and logo gets an entry with the `file` it became or the reason it was
+   `omitted`. The two entries there describe this scaffold; replace them.
+   `template check` holds you to the list both ways — an entry with no file on
+   disk is an error, a file under `assets/` that no entry names is a warning.
+2. **Fonts.** This scaffold registers none and relies on the renderer's built-in
+   Helvetica and Courier, so it carries zero binary assets and packs instantly.
+   That is the one thing here that is not production-ready: **register your own
+   fonts.** Drop static weights into `fonts/`, declare them in `template.json`'s
+   `fonts[]`, register them from a layout with `ctx.font(...)` as the comment in
+   `template/index.mjs` shows, and point `tokens.json`'s `font.sans` at the family.
+3. **Tokens.** Replace the palette in `tokens.json`: neutrals, one accent used with
+   restraint, and a light paper set for interior pages. Keep the structure.
+4. **The mark.** `mark()` in `template/lib.mjs` draws a placeholder square. Replace
+   it with your logo as vector paths, resolving any clip into explicit geometry —
+   clip-path support in PDF renderers is uneven.
+5. **The blocks.** Six is the minimum viable vocabulary. Add a block the first time
+   a magnet actually needs one, never as a one-off style in a data file. A new
+   block means a function in `template/blocks.mjs` and a `$defs.blocks` entry with
+   a `vx.useWhen` line in the content schema.
+6. **What it is for.** `customer`, `purpose` and `description` in `template.json` are
+   what `vx list` shows a person or an agent choosing a template. Replace the
+   `TODO` in `purpose` with one sentence: the kind of document, its length, its
+   readers.
+7. **The guide.** `SKILL.md` above the `<!-- vx:reference -->` marker is the part
+   an authoring agent reads for judgement. Keep the preset and the guide honest;
+   they are the only documentation anyone reads.
+
+## The loop
+
+```
+vx lm template check .      # lint the manifest, schema, labels, inventory, presets; build them
+vx lm pack .                # → dist/{{customer}}-{{slug}}-1.0.0.lm
+vx lm inspect dist/{{customer}}-{{slug}}-1.0.0.lm
+vx store .                  # into the shared folder: any workspace can say {{name}}@^1
+```
+
+`template check` is the fast one; run it after every edit. `pack` is the gate: it
+rebuilds every preset and refuses to write a package whose preset spills.
+
+## Rules the template itself must keep
+
+- The template never reads the filesystem or the network. Everything arrives
+  through `ctx`: `ctx.tokens`, `ctx.labels`, `ctx.asset()`, `ctx.font()`,
+  `ctx.page`, `ctx.toc`, `ctx.pages`. `fs` and `fetch` are stubbed during a build
+  and throw `LM-E104`.
+- A layout returns a `<Page>` whose children are a plain array. The engine clones
+  the element to inject its measuring probe; memoised or frozen children break it.
+- Anything the renderer prints that a data file cannot override belongs in
+  `labels/`. That is the localisation bug class, and it is caught by
+  `vx lm template check` as `LM-E111`.

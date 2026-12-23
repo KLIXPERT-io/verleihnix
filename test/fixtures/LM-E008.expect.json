@@ -1,0 +1,7 @@
+{
+  "code": "LM-E008",
+  "path": "/slug",
+  "setup": {
+    "slugAlsoIn": "other-magnet.json"
+  }
+}

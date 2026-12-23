@@ -1,0 +1,19 @@
+{
+  "template": "acme/guide@^1.0",
+  "locale": "en",
+  "slug": "lm-e001",
+  "pages": [
+    {
+      "id": "intro",
+      "layout": "intro",
+      "title": "An introduction with one block the template does not know",
+      "lede": "The block below names a type that is not in the vocabulary.",
+      "blocks": [
+        {
+          "type": "sidebar",
+          "text": "Prose in a block type nobody declared."
+        }
+      ]
+    }
+  ]
+}

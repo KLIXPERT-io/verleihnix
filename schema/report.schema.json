@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verleihnix.dev/schema/report.schema.json",
+  "title": "<slug>.report.json",
+  "description": "The build report: the measured page map of one magnet, written beside its PDF. reportVersion 1. Every page number here is the page number in the PDF, because the map is measured in the same render the PDF comes from.",
+  "type": "object",
+  "required": [
+    "reportVersion",
+    "slug",
+    "template",
+    "page",
+    "total",
+    "entries",
+    "toc",
+    "overflow",
+    "diagnostics",
+    "pdf",
+    "timings",
+    "builtAt"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "reportVersion": {
+      "const": 1,
+      "description": "Report format version. Extended only within a major; a reader that knows 1 keeps working."
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The magnet's slug, from the data file.",
+      "examples": ["spring-garden-checklist"]
+    },
+    "template": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "description": "The package this PDF was rendered with, resolved to an exact version.",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "examples": ["acme/guide"] },
+        "version": { "type": "string", "minLength": 1, "examples": ["1.2.0"] }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["size", "w", "h"],
+      "additionalProperties": false,
+      "description": "Page geometry in points, as the manifest declares it.",
+      "properties": {
+        "size": { "type": "string", "minLength": 1, "examples": ["A4", "Letter", "custom"] },
+        "w": { "type": "number", "exclusiveMinimum": 0, "examples": [595.28] },
+        "h": { "type": "number", "exclusiveMinimum": 0, "examples": [841.89] }
+      }
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Physical pages in the PDF."
+    },
+    "entries": {
+      "type": "array",
+      "description": "One row per page entry of the data file, in document order.",
+      "items": {
+        "type": "object",
+        "required": ["id", "layout", "start", "end"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "layout": { "type": "string", "minLength": 1 },
+          "role": {
+            "type": ["string", "null"],
+            "description": "The layout's role, copied from the manifest: cover, contents, body, closing, other.",
+            "enum": ["cover", "contents", "body", "closing", "other", null]
+          },
+          "start": { "type": "integer", "minimum": 1, "description": "First physical page, 1-based." },
+          "end": { "type": "integer", "minimum": 1, "description": "Last physical page; equal to start unless the entry spans." },
+          "usedPt": {
+            "type": "number",
+            "minimum": 0,
+            "description": "How far down the body the entry's first page is painted: the lowest bottom edge of non-fixed content, measured from the layout's body top. Additive; absent from reports the child did not measure."
+          },
+          "remainingPt": {
+            "type": "number",
+            "description": "The layout's body budget minus usedPt. Negative when the first page is over-full."
+          },
+          "absolute": {
+            "const": true,
+            "description": "Present when the entry's first page has no content in the flow and draws text the layout positioned absolutely (a cover set at the trim): usedPt is 0 because there is nothing to measure, not because the page is empty, and the page map prints — instead of a reading. Additive; absent otherwise."
+          }
+        }
+      }
+    },
+    "toc": {
+      "type": "array",
+      "description": "The contents listing the engine derived from the entries that carry `toc`.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "page"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "seq": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}$",
+            "description": "The row's zero-padded position among all contents rows in file order, document-wide (\"01\", \"02\", …). What a contents layout numbers its rows with; the role-scoped mark that the page corner prints is `ctx.toc[].n` and is not in the report."
+          },
+          "title": { "type": "string" },
+          "page": { "type": ["integer", "null"], "minimum": 1 }
+        }
+      }
+    },
+    "overflow": {
+      "type": "array",
+      "description": "Entries whose layout is single-page but which spilled onto another (LM-E004).",
+      "items": {
+        "type": "object",
+        "required": ["id", "layout", "pages", "budgetPt"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "layout": { "type": "string", "minLength": 1 },
+          "pages": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 1 },
+            "description": "[start, end] of the spill.",
+            "examples": [[10, 11]]
+          },
+          "budgetPt": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The body box this entry had, in points — the number to cut copy against."
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "description": "Every finding of this build, in the order the reporter prints them.",
+      "items": { "$ref": "#/$defs/diagnostic" }
+    },
+    "pdf": {
+      "type": "object",
+      "required": ["file", "bytes", "sha256"],
+      "additionalProperties": false,
+      "description": "The artefact. `file` is a basename, never a path, so the report is portable and byte-stable.",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^/\\\\]+$",
+          "examples": ["spring-garden-checklist.pdf"]
+        },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "minLength": 1 }
+      }
+    },
+    "timings": {
+      "type": "object",
+      "required": ["measureMs", "renderMs"],
+      "description": "Wall time of each pass. Zeroed under --deterministic, so the report is byte-stable.",
+      "properties": {
+        "measureMs": { "type": "number", "minimum": 0 },
+        "renderMs": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "builtAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC, seconds precision. Under --deterministic it is SOURCE_DATE_EPOCH, default 1980-01-01T00:00:00Z.",
+      "examples": ["2026-09-18T15:00:00Z"]
+    }
+  },
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "required": ["code", "severity", "path", "message", "hint"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string", "pattern": "^LM-[EWX][0-9]{3}$" },
+        "severity": { "enum": ["error", "warning", "env"] },
+        "path": { "type": ["string", "null"], "description": "JSON pointer into the data file, or a file path." },
+        "message": { "type": "string", "minLength": 1 },
+        "hint": { "type": "string", "minLength": 1, "description": "The corrective action, in data-file terms (FR-029)." },
+        "meta": { "type": "object" }
+      }
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verleihnix.dev/schema/content.schema.json",
+  "title": "Content schema",
+  "description": "The page and block vocabulary this template renders. `vx` metadata is ignored by validation and read by the skill, vocab and fidelity checks.",
+  "$defs": {
+    "toc": {
+      "type": "object",
+      "description": "How this page appears in the contents listing.",
+      "properties": {
+        "title": { "type": "string", "description": "Short title for the contents row.", "vx": { "derived": true } },
+        "note": { "type": "string", "description": "One-line promise under the contents row.", "vx": { "derived": true } }
+      },
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "description": "Any block of the vocabulary; validated per type against $defs.blocks.",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["p", "h", "list", "check", "callout", "stats"] }
+      }
+    },
+    "layouts": {
+      "cover": {
+        "type": "object",
+        "description": "The full-bleed opening page: one promise, three facts.",
+        "required": ["id", "layout", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "layout": { "const": "cover" },
+          "kicker": { "type": "string", "description": "Mono eyebrow over the title.", "vx": { "derived": true } },
+          "title": { "type": "string", "description": "The promise, six words or fewer.", "vx": { "text": true } },
+          "subtitle": { "type": "string", "description": "Who it is for and what it costs them to read.", "vx": { "text": true } },
+          "facts": {
+            "type": "array",
+            "description": "Exactly three figures that make the promise concrete.",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["value", "label"],
+              "properties": {
+                "value": { "type": "string", "description": "The figure, as printed." },
+                "label": { "type": "string", "description": "What the figure counts." }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "vx": {
+          "useWhen": "Always, exactly once, as the first page.",
+          "constraints": "One promise. The facts row carries the specificity; the subtitle names the reader."
+        }
+      },
+      "contents": {
+        "type": "object",
+        "description": "The contents listing. Rows are derived by the engine from every page that carries `toc`.",
+        "required": ["id", "layout"],
+        "properties": {
+          "id": { "type": "string" },
+          "layout": { "const": "contents" },
+          "title": { "type": "string", "description": "Headline over the listing.", "vx": { "text": true } },
+          "lede": { "type": "string", "description": "One sentence on how to read the document.", "vx": { "text": true } }
+        },
+        "vx": {
+          "useWhen": "Once, straight after the cover, as soon as the document has more than four sections.",
+          "constraints": "Do not list the entries by hand — add `toc` to the pages instead."
+        }
+      },
+      "section": {
+        "type": "object",
+        "description": "One idea, one page: kicker, title, lede, then blocks.",
+        "required": ["id", "layout", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "layout": { "const": "section" },
+          "kicker": { "type": "string", "description": "Mono eyebrow; defaults to \"Section NN\".", "vx": { "derived": true } },
+          "title": { "type": "string", "description": "The argument this page makes.", "vx": { "text": true } },
+          "lede": { "type": "string", "description": "Two sentences that frame the page.", "vx": { "text": true } },
+          "toc": { "$ref": "#/$defs/toc" },
+          "blocks": { "type": "array", "description": "The page payload.", "items": { "$ref": "#/$defs/block" } }
+        },
+        "vx": {
+          "useWhen": "Every numbered part of the guide.",
+          "constraints": "One idea per page. A page that does not fit gets cut, not spilled — the build fails with LM-E004."
+        }
+      },
+      "closing": {
+        "type": "object",
+        "description": "The last page: what the reader now has, who to talk to, one ask.",
+        "required": ["id", "layout", "headline"],
+        "properties": {
+          "id": { "type": "string" },
+          "layout": { "const": "closing" },
+          "kicker": { "type": "string", "description": "Mono eyebrow.", "vx": { "derived": true } },
+          "headline": { "type": "string", "description": "The close, one line.", "vx": { "text": true } },
+          "lede": { "type": "string", "description": "Two sentences before the ask.", "vx": { "text": true } },
+          "toc": { "$ref": "#/$defs/toc" },
+          "recap": {
+            "type": "array",
+            "description": "What the reader now has, in their words.",
+            "items": { "type": "string", "vx": { "text": true } }
+          },
+          "person": {
+            "type": "object",
+            "description": "The human behind the document.",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "vx": { "derived": true } },
+              "role": { "type": "string", "vx": { "derived": true } },
+              "note": { "type": "string", "vx": { "text": true } },
+              "email": { "type": "string", "vx": { "derived": true } }
+            },
+            "additionalProperties": false
+          },
+          "cta": {
+            "type": "object",
+            "description": "The single ask.",
+            "properties": {
+              "label": { "type": "string", "vx": { "text": true } },
+              "href": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "ps": { "type": "string", "description": "One postscript line, optional.", "vx": { "text": true } }
+        },
+        "vx": {
+          "useWhen": "Always, exactly once, as the last page.",
+          "constraints": "Exactly one ask. A page with two calls to action has none."
+        }
+      }
+    },
+    "blocks": {
+      "p": {
+        "type": "object",
+        "description": "A body paragraph.",
+        "required": ["type", "text"],
+        "properties": {
+          "type": { "const": "p" },
+          "text": { "type": "string", "description": "One paragraph of prose.", "vx": { "text": true } }
+        },
+        "additionalProperties": false,
+        "vx": { "useWhen": "Ordinary prose — the default block.", "constraints": "Three to five lines. Longer, and the page stops being one idea.", "wrap": true }
+      },
+      "h": {
+        "type": "object",
+        "description": "A sub-heading inside a page.",
+        "required": ["type", "text"],
+        "properties": {
+          "type": { "const": "h" },
+          "text": { "type": "string", "description": "Four words or fewer.", "vx": { "text": true } }
+        },
+        "additionalProperties": false,
+        "vx": { "useWhen": "The page turns to a second aspect of the same idea.", "constraints": "Never the last block — a heading with nothing under it reads as a mistake.", "wrap": false }
+      },
+      "list": {
+        "type": "object",
+        "description": "A bulleted list with square markers.",
+        "required": ["type", "items"],
+        "properties": {
+          "type": { "const": "list" },
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "items": { "type": "string", "vx": { "text": true } }
+          }
+        },
+        "additionalProperties": false,
+        "vx": { "useWhen": "Parallel items that are not actions.", "constraints": "Two to eight items, one line each.", "wrap": true }
+      },
+      "check": {
+        "type": "object",
+        "description": "Tick boxes — the printable, do-it-now block.",
+        "required": ["type", "items"],
+        "properties": {
+          "type": { "const": "check" },
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 12,
+            "items": { "type": "string", "vx": { "text": true } }
+          },
+          "dense": { "type": "boolean", "description": "Tighten the rhythm for a page that is all checklist." }
+        },
+        "additionalProperties": false,
+        "vx": { "useWhen": "Actions the reader takes, in order.", "constraints": "Each item starts with a verb. Set dense: true before cutting items when the page spills.", "wrap": true, "dense": true }
+      },
+      "callout": {
+        "type": "object",
+        "description": "One tight aside behind an accent keyline.",
+        "required": ["type", "text"],
+        "properties": {
+          "type": { "const": "callout" },
+          "label": { "type": "string", "description": "Mono label over the aside, two words or fewer." },
+          "text": { "type": "string", "description": "The aside, two sentences at most.", "vx": { "text": true } }
+        },
+        "additionalProperties": false,
+        "vx": { "useWhen": "One thing on the page that must not be missed.", "constraints": "Never the last block on a page — it cannot split, so it drags a blank page behind it (LM-W001).", "wrap": false }
+      },
+      "stats": {
+        "type": "object",
+        "description": "Two to four oversized figures in a ruled row.",
+        "required": ["type", "items"],
+        "properties": {
+          "type": { "const": "stats" },
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["value", "label"],
+              "properties": {
+                "value": { "type": "string", "description": "The figure, as printed." },
+                "label": { "type": "string", "description": "What the figure counts.", "vx": { "text": true } },
+                "accent": { "type": "boolean", "description": "Mark the one figure that carries the argument." }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false,
+        "vx": { "useWhen": "Magnitudes that carry an argument a paragraph would otherwise carry.", "constraints": "At most one accent hit per figure. Every number needs a `sources` entry (LM-W003).", "wrap": false, "figure": true }
+      }
+    }
+  }
+}

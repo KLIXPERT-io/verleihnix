@@ -1,0 +1,757 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verleihnix.dev/schema/brand.schema.json",
+  "title": "brand.json",
+  "description": "A brand source directory for `vx brand`: identity, tokens, fonts, logos, imagery, voice and messaging. `vx brand pack` compiles it into one .brand file that templates, workspaces and other tools read.",
+  "type": "object",
+  "required": [
+    "brand",
+    "name",
+    "version",
+    "displayName",
+    "identity",
+    "locales"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "brand": {
+      "const": 1,
+      "description": "Format version. The engine refuses anything else."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "maxLength": 64,
+      "description": "The brand's id: lowercase, hyphens allowed. Packages are <name>-<version>.brand; templates refer to it as <name>@<range>."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)*$",
+      "description": "Semver. Removing a colour, theme role, font role, type style, logo, asset or locale needs a major bump."
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "description": "One paragraph: who the brand serves and what it stands for."
+    },
+    "customer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Whose brand this is, when that is not identity.name (a sub-brand, an agency's client). `vx list` shows it."
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "description": "When to pick this brand: which products, markets or channels it is for. One sentence; a person or an agent chooses by it in `vx list`."
+    },
+    "engine": {
+      "type": "string",
+      "description": "Semver range of verleihnix this brand needs."
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "tokens": {
+      "$ref": "#/$defs/relPath",
+      "description": "The tokens file (default tokens.json)."
+    },
+    "fonts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/font"
+      }
+    },
+    "logos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/logo"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "locales": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/locale"
+      }
+    },
+    "docs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/doc"
+      }
+    }
+  },
+  "$defs": {
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![/\\\\])(?![A-Za-z]:)(?!.*(?:^|[/\\\\])\\.\\.(?:[/\\\\]|$))[^\\\\]+$",
+      "description": "A path relative to the brand directory, without .. segments."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "maxLength": 64
+    },
+    "text": {
+      "type": "string"
+    },
+    "textList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name as written in running text."
+        },
+        "line": {
+          "type": "string",
+          "description": "The brand line: one sentence that says what the brand makes possible."
+        },
+        "legalName": {
+          "type": "string",
+          "description": "The registered company name, for imprints and footers."
+        },
+        "domain": {
+          "type": "string"
+        },
+        "domainConfirmed": {
+          "type": "boolean",
+          "description": "false: screen assets may show the domain as planned, print leaves it out."
+        },
+        "wrongForms": {
+          "$ref": "#/$defs/textList",
+          "description": "How the name is never written."
+        },
+        "logoOwner": {
+          "type": "string",
+          "description": "Who owns the logo when the client supplied it; empty when it was drawn for them."
+        },
+        "contact": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "email, phone, web, address, … as printed."
+        },
+        "social": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "linkedin, instagram, … → handle or URL."
+        },
+        "legal": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "register, vatId, imprint, … as printed in a footer."
+        }
+      }
+    },
+    "font": {
+      "type": "object",
+      "required": [
+        "family",
+        "weight",
+        "file"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The family name templates set as fontFamily. It is also what tokens.json's font roles name."
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        },
+        "style": {
+          "enum": [
+            "normal",
+            "italic"
+          ],
+          "default": "normal"
+        },
+        "file": {
+          "$ref": "#/$defs/relPath"
+        },
+        "license": {
+          "$ref": "#/$defs/relPath",
+          "description": "The licence file that lets this face ship (OFL.txt, a receipt)."
+        },
+        "cutFrom": {
+          "$ref": "#/$defs/relPath",
+          "description": "The variable file this static weight was cut from by `vx brand fonts`; it is cut from again when the weights change. Not packed."
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "required": [
+        "id",
+        "file"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Unique: lockup, lockup-dark, mark, mark-white, …"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "mark, lockup, wordmark, stacked, icon, favicon, … — what templates ask for."
+        },
+        "ground": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "The ground it is drawn for: light, dark, white (one ink for dark grounds and photos), black, current (takes the text colour), or a ground of the brand's own (green, photo, …) with a background."
+        },
+        "file": {
+          "$ref": "#/$defs/relPath"
+        },
+        "description": {
+          "type": "string"
+        },
+        "minWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Smallest width in pt at which it still reads; below it use the mark."
+        },
+        "background": {
+          "type": "string",
+          "description": "The colour it is drawn to sit on, for a ground that is not a theme (a brand green, a photo tone): a colour name of tokens.json or a literal. Without it the sheet uses the matching theme's bg."
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "file"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "description": "backdrop, portrait, pattern, photo, icon, …"
+        },
+        "file": {
+          "$ref": "#/$defs/relPath"
+        },
+        "description": {
+          "type": "string"
+        },
+        "credit": {
+          "type": "string"
+        }
+      }
+    },
+    "locale": {
+      "type": "object",
+      "required": [
+        "code",
+        "voice"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(?:-[A-Za-z0-9]+)*$"
+        },
+        "voice": {
+          "$ref": "#/$defs/relPath",
+          "description": "voice/<code>.json: how the brand writes in this language, and what it says."
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "default": {
+          "type": "boolean"
+        }
+      }
+    },
+    "doc": {
+      "type": "object",
+      "required": [
+        "id",
+        "file"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "file": {
+          "$ref": "#/$defs/relPath"
+        }
+      }
+    },
+    "colorName": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*$"
+    },
+    "tokens": {
+      "title": "tokens.json",
+      "type": "object",
+      "required": [
+        "color",
+        "theme",
+        "font"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "prefix": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "CSS variable prefix for `vx brand export`: --<prefix>-<colour>."
+        },
+        "color": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/colorName"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "group": {
+                    "type": "string",
+                    "description": "ground, signal, status, … — how the sheet groups it."
+                  },
+                  "use": {
+                    "type": "string",
+                    "description": "Its one job, in a few words."
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "theme": {
+          "type": "object",
+          "required": [
+            "default"
+          ],
+          "properties": {
+            "default": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/themeRoles"
+          }
+        },
+        "contrast": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              {
+                "type": "object",
+                "required": [
+                  "text",
+                  "ground"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "ground": {
+                    "type": "string"
+                  },
+                  "min": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 21
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "font": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/colorName"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Type roles → family: display, sans, mono, serif, …"
+        },
+        "type": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/colorName"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "size"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "font": {
+                "type": "string",
+                "description": "A role of `font`."
+              },
+              "weight": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 900
+              },
+              "style": {
+                "enum": [
+                  "normal",
+                  "italic"
+                ]
+              },
+              "size": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Points (1/72 in), the unit a PDF is set in. The CSS export converts at 1 pt = 4/3 px."
+              },
+              "line": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Line height in the same unit as size."
+              },
+              "track": {
+                "type": "number",
+                "description": "Letter spacing in em."
+              },
+              "case": {
+                "enum": [
+                  "none",
+                  "upper",
+                  "lower",
+                  "title"
+                ]
+              }
+            }
+          }
+        },
+        "grid": {
+          "type": "object"
+        },
+        "radius": {
+          "type": "object"
+        },
+        "space": {
+          "type": "object"
+        },
+        "motion": {
+          "type": "object"
+        }
+      }
+    },
+    "themeRoles": {
+      "type": "object",
+      "required": [
+        "bg",
+        "text",
+        "accent"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Role → colour name from `color`, or a literal colour. Known roles: bg, surface, raised, border, borderStrong, text, textMuted, accent, accentInk, signal, focus, success, attention, danger, info."
+    },
+    "voiceFile": {
+      "title": "voice/<locale>.json",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "The voice in one line."
+            },
+            "model": {
+              "type": "string",
+              "description": "The person the brand writes like."
+            },
+            "reader": {
+              "type": "string",
+              "description": "Who reads, what they have seen too often, what they trust."
+            },
+            "traits": {
+              "$ref": "#/$defs/textList"
+            },
+            "examples": {
+              "$ref": "#/$defs/textList",
+              "description": "Lines that already sound right."
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "rule"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "rule": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": "string"
+                  },
+                  "do": {
+                    "type": "string"
+                  },
+                  "dont": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "rewrites": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "not",
+                  "this"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "moment": {
+                    "type": "string"
+                  },
+                  "not": {
+                    "type": "string"
+                  },
+                  "this": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "say": {
+              "$ref": "#/$defs/textList"
+            },
+            "avoid": {
+              "$ref": "#/$defs/textList"
+            },
+            "mechanics": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "messaging": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "positioning": {
+              "type": "string"
+            },
+            "reasonToBelieve": {
+              "type": "string"
+            },
+            "enemy": {
+              "type": "string"
+            },
+            "taglines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "use": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "claim"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "claim": {
+                    "type": "string"
+                  },
+                  "pain": {
+                    "type": "string"
+                  },
+                  "proof": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "audiences": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "proofPoints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "claim",
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "claim": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "confirmed",
+                      "target",
+                      "unconfirmed"
+                    ]
+                  },
+                  "wording": {
+                    "type": "string",
+                    "description": "What copy may say until the claim is confirmed."
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "ctas": {
+              "$ref": "#/$defs/textList"
+            },
+            "boilerplate": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "short": {
+                  "type": "string"
+                },
+                "medium": {
+                  "type": "string"
+                },
+                "long": {
+                  "type": "string"
+                }
+              }
+            },
+            "keywords": {
+              "$ref": "#/$defs/textList"
+            }
+          }
+        }
+      }
+    }
+  }
+}

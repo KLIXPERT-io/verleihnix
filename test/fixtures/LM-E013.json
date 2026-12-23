@@ -1,0 +1,13 @@
+{
+  "template": "acme/guide@^1.0",
+  "locale": "en",
+  "slug": "lm-e013",
+  "pages": [
+    {
+      "id": "section-01",
+      "layout": "section",
+      "title": "A section asking to flow",
+      "flow": true
+    }
+  ]
+}

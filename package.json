@@ -1,0 +1,57 @@
+{
+  "name": "verleihnix",
+  "version": "0.3.1",
+  "description": "A render engine for lead magnets: .lm template packages, one JSON data file per magnet, PDFs with a measured page map.",
+  "keywords": [
+    "pdf",
+    "lead-magnet",
+    "template",
+    "react-pdf",
+    "cli",
+    "ai-agent"
+  ],
+  "license": "UNLICENSED",
+  "author": "Florian Narr",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "vx": "bin/vx.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "skills",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --import ./test/hermetic.mjs --test 'test/unit/*.test.mjs' 'test/integration/*.test.mjs'",
+    "test:unit": "node --import ./test/hermetic.mjs --test 'test/unit/*.test.mjs'",
+    "test:integration": "node --import ./test/hermetic.mjs --test 'test/integration/*.test.mjs'",
+    "test:binary": "node --import ./test/hermetic.mjs --test 'test/binary/*.test.mjs'",
+    "pack:guide": "node bin/vx.mjs lm pack templates/acme/guide",
+    "build:binary": "node scripts/build-binary.mjs"
+  },
+  "dependencies": {
+    "@react-pdf/renderer": "4.9.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "fflate": "0.8.3",
+    "fontkit": "2.0.4",
+    "pdfjs-dist": "4.10.38",
+    "react": "19.3.0",
+    "semver": "7.8.5"
+  },
+  "optionalDependencies": {
+    "@napi-rs/canvas": "0.1.83"
+  },
+  "devDependencies": {
+    "postject": "1.0.0-alpha.6"
+  }
+}

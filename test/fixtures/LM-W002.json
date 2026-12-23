@@ -1,0 +1,22 @@
+{
+  "template": "acme/guide@^1.0",
+  "locale": "en",
+  "slug": "lm-w002",
+  "pages": [
+    {
+      "id": "section-01",
+      "layout": "section",
+      "title": "A body page that argues entirely in prose",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The gardener stays responsible for the watering even where a neighbour does it."
+        },
+        {
+          "type": "p",
+          "text": "A seedling planted without a written label turns into a puzzle by June."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "code": "LM-E010",
+  "path": "/pages/1",
+  "setup": {
+    "layoutCapacity": {
+      "contents": 1
+    }
+  }
+}

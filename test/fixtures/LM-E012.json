@@ -1,0 +1,11 @@
+{
+  "template": "acme/guide@^1.0",
+  "locale": "en",
+  "slug": "lm-e012",
+  "pages": [
+    {
+      "id": "sidebar",
+      "layout": "sidebar"
+    }
+  ]
+}

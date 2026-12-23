@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verleihnix.dev/schema/config.schema.json",
+  "title": "vx.config.json",
+  "description": "Workspace configuration for the vx CLI. One top-level key per asset family; lead magnets live under \"lm\".",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path or URL of this schema, for editor completion."
+    },
+    "version": {
+      "const": 1,
+      "description": "Config format version. Bumped only on a breaking change to this file."
+    },
+    "lm": { "$ref": "#/$defs/lm" },
+    "brand": { "$ref": "#/$defs/brand" }
+  },
+  "additionalProperties": {
+    "type": "object",
+    "description": "A later asset family adds its own key here; unknown families are carried through untouched."
+  },
+  "$defs": {
+    "brand": {
+      "type": "object",
+      "title": "Brand family",
+      "additionalProperties": false,
+      "properties": {
+        "package": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The workspace's brand: \"<name>@<range>\", a .brand file or a brand source directory, relative to the workspace root. `vx brand inspect`, `preview` and `export` use it when no brand is named.",
+          "examples": ["acme@^1", "brands/acme", "../dist/acme-1.0.0.brand"]
+        },
+        "packagesDir": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A directory searched for <name>-<version>.brand files when the shared folder and the nearby dist/ directories have none that matches, relative to the workspace root."
+        }
+      }
+    },
+    "lm": {
+      "type": "object",
+      "title": "Lead magnet family",
+      "required": ["template"],
+      "additionalProperties": false,
+      "properties": {
+        "template": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*(?:@\\S+)?|.+\\.lm)$",
+          "description": "Template package reference: \"<customer>/<template>@<range>\", looked up in the machine's shared folder first and then in packagesDir, or a path to a .lm file.",
+          "examples": ["acme/guide@^1.0", "../dist/acme-guide-1.0.0.lm"]
+        },
+        "packagesDir": {
+          "type": "string",
+          "minLength": 1,
+          "default": "dist",
+          "description": "Directory scanned for <customer>-<template>-<version>.lm packages when the shared folder has none that matches, relative to the workspace root."
+        },
+        "contentDir": {
+          "type": "string",
+          "minLength": 1,
+          "default": "content",
+          "description": "Directory holding one <slug>.json data file per magnet."
+        },
+        "outDir": {
+          "type": "string",
+          "minLength": 1,
+          "default": "out",
+          "description": "Directory for built PDFs, build reports and previews."
+        },
+        "assetsDir": {
+          "type": "string",
+          "minLength": 1,
+          "default": "assets",
+          "description": "Workspace asset root. A magnet's own imagery lives here; a data file names it by a path relative to this directory. Brand imagery stays in the template package."
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(?:-[A-Za-z0-9]+)*$",
+          "default": "en",
+          "description": "Default locale for new data files; must be one the template carries."
+        },
+        "skillDir": {
+          "type": "string",
+          "minLength": 1,
+          "default": ".claude/skills",
+          "description": "Directory the authoring skill is installed into, as <skillDir>/<package-name>/SKILL.md."
+        }
+      }
+    }
+  }
+}
