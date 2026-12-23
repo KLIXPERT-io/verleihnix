@@ -1,0 +1,132 @@
+# Publishes a release when a version tag is pushed:
+#
+#   git push origin main v0.4.0
+#
+# The tag has to match the version in package.json, sit on main, and have a section in CHANGELOG.md,
+# which becomes the release notes. Started by hand ("Run workflow"), this does everything but publish.
+#
+# install.sh and `vx update` read the newest release, so it appears only once all four files are
+# attached. Only the last job may write to the repository, and it runs no code from npm.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # main, to check that the tag is on it
+          persist-credentials: false
+
+      # The Node that runs the build is the Node inside the binary.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false # a release takes nothing from an earlier run
+
+      - name: Read the version and its release notes
+        id: version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+              echo "::error::the tag is $GITHUB_REF_NAME, but package.json says $version"
+              exit 1
+            fi
+            if ! git merge-base --is-ancestor HEAD origin/main; then
+              echo "::error::$GITHUB_REF_NAME is not on main"
+              exit 1
+            fi
+          fi
+
+          mkdir -p dist/bin
+          awk -v heading="## [$version]" '
+            /^## / { inside = index($0, heading) == 1; next }
+            inside
+          ' CHANGELOG.md > dist/bin/notes.md
+          if ! grep -q '[^[:space:]]' dist/bin/notes.md; then
+            echo "::error::CHANGELOG.md has no section for $version"
+            exit 1
+          fi
+
+      - name: Install poppler, which the preview tests need
+        run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:binary -- --target linux-x64,linux-arm64
+
+      - name: Test the x64 binary
+        run: npm run test:binary
+        env:
+          VX_BINARY: dist/bin/vx-${{ steps.version.outputs.version }}-linux-x64
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: dist/bin/
+          if-no-files-found: error
+          retention-days: 5
+
+  # The arm64 binary is a cross build, so the build job cannot start it.
+  arm64:
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+
+      - name: Start the arm64 binary
+        run: |
+          sha256sum -c "vx-$VERSION-linux-arm64.sha256"
+          chmod +x "vx-$VERSION-linux-arm64"
+          said=$("./vx-$VERSION-linux-arm64" --version)
+          echo "$said"
+          [ "$said" = "$VERSION" ]
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+
+  publish:
+    if: github.event_name == 'push'
+    needs: [build, arm64]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+
+      # With files given, gh uploads them to a draft and publishes it at the end.
+      - name: Publish the release
+        run: |
+          sha256sum -c ./*.sha256
+          case "$VERSION" in
+            *-*) set -- --prerelease ;; # releases/latest skips it, so nobody gets it by default
+            *) set -- ;;
+          esac
+          gh release create "v$VERSION" "vx-$VERSION-linux-"* \
+            --verify-tag --title "verleihnix $VERSION" --notes-file notes.md "$@"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
